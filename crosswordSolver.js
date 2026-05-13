@@ -232,3 +232,16 @@ function formatGrid(grid) {
     return grid.map((row) => row.join('')).join('\n');
 }
 
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+        crosswordSolver,
+        parseGrid,
+        findSlots,
+        isValidPlacement,
+        placeWord,
+        removeWord,
+        solve,
+        formatGrid
+    };
+}
+
