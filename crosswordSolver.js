@@ -10,6 +10,18 @@ function crosswordSolver(puzzle, words) {
         console.log('Error')
         return 
     }
+
+    const grid = parseGrid(puzzle)
+    if (grid === null) {
+        console.log('Error')
+        return
+    }
+
+    const slots = findSlots(grid)
+    if (slots === null || slots.length !== words.length) {
+        console.log('Error')
+        return
+    }
 }
 
 function parseGrid(puzzle) {
