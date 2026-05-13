@@ -40,3 +40,44 @@ function parseGrid(puzzle) {
 
     return grid
 }
+
+function findSlots(grid) {
+    const slots = [];
+    const rows = grid.length;
+    const cols = grid[0].length;
+
+    for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+            const char = grid[r][c];
+            
+            if (char === '.' || char === '0') continue;
+
+            const expectedSlots = parseInt(char);
+            let slotsFoundAtCell = 0;
+
+            // Check if next char is a digit
+            if (c + 1 < cols && grid[r][c + 1] !== '.') {
+                const currentSlotCells = [];
+                let tempC = c;
+                
+                // Check across 
+                while (tempC < cols && grid[r][tempC] !== '.') {
+                    currentSlotCells.push({ row: r, col: tempC });
+                    tempC++;
+                }
+
+                // check slot length >= 2
+                if (currentSlotCells.length >= 2) {
+                    slots.push({
+                        direction: 'across',
+                        length: currentSlotCells.length,
+                        cells: currentSlotCells
+                    });
+                    slotsFoundAtCell++;
+                }
+            }
+        }
+    }
+
+    return slots;
+}
