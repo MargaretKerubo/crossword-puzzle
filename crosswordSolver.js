@@ -181,3 +181,55 @@ function removeWord(grid, slot, word, originalGrid, slots) {
         }
     }
 }
+
+function solve(grid, originalGrid, slots, words, usedWords, state) {
+    if (state.count > 1) {
+        return;
+    }
+
+    const nextSlot = slots.find((slot) =>
+        slot.cells.some(({ row, col }) => !/^[A-Za-z]$/.test(grid[row][col]))
+    );
+
+    if (!nextSlot) {
+        state.count += 1;
+        if (state.count === 1) {
+            state.firstSolution = grid.map((row) => row.slice());
+        }
+        return;
+    }
+
+    for (let i = 0; i < words.length; i++) {
+        const word = words[i];
+
+        if (usedWords.has(word)) continue;
+        if (!isValidPlacement(grid, nextSlot, word)) continue;
+
+        placeWord(grid, nextSlot, word);
+        usedWords.add(word);
+
+        solve(grid, originalGrid, slots, words, usedWords, state);
+
+        removeWord(grid, nextSlot, word, originalGrid, slots);
+        usedWords.delete(word);
+
+        if (state.count > 1) {
+            return;
+        }
+    }
+}
+
+function formatGrid(grid) {
+    return grid.map((row) => row.join('')).join('\n');
+}
+
+module.exports = {
+    crosswordSolver,
+    parseGrid,
+    findSlots,
+    isValidPlacement,
+    placeWord,
+    removeWord,
+    solve,
+    formatGrid
+};
