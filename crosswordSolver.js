@@ -151,6 +151,13 @@ function isValidPlacement(grid, slot, word) {
     return true
 }
 
+function placeWord(grid, slot, word) {
+    for (let i = 0; i < slot.cells.length; i++) {
+        const { row, col } = slot.cells[i];
+        grid[row][col] = word[i];
+    }
+}
+
 function removeWord(grid, slot, word, originalGrid, slots) {
     for (let i = 0; i < slot.cells.length; i++) {
         const { row, col } = slot.cells[i];
