@@ -1,20 +1,16 @@
-// To run this, you may need to add 'module.exports = crosswordSolver;' 
-// to the bottom of crosswordSolver.js or just paste this below the code.
 const { crosswordSolver } = require('./crosswordSolver.js');
 
 // ... rest of your runTest function and test cases ...
 const runTest = (name, puzzle, words, expectedFormat) => {
     console.log(`Testing: ${name}`);
     console.log("-----------------------------------------");
-    // Since the function prints to console, we override console.log temporarily 
-    // to capture the output for comparison.
     let output = "";
     const originalLog = console.log;
     console.log = (msg) => { output += msg; };
 
     crosswordSolver(puzzle, words);
 
-    console.log = originalLog; // Restore console
+    console.log = originalLog; 
     
     const passed = output.trim() === expectedFormat.trim();
     console.log(passed ? "✅ PASSED" : "❌ FAILED");
