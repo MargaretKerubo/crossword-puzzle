@@ -83,7 +83,8 @@ function findSlots(grid) {
             const expectedSlots = parseInt(char, 10);
             let slotsFoundAtCell = 0;
 
-            if (c + 1 < cols && grid[r][c + 1] !== '.') {
+            const isAcrossStart = (c === 0 || grid[r][c - 1] === '.') && c + 1 < cols && grid[r][c + 1] !== '.';
+            if (isAcrossStart) {
                 const currentSlotCells = [];
                 let tempC = c;
 
@@ -102,7 +103,8 @@ function findSlots(grid) {
                 }
             }
 
-            if (r + 1 < rows && grid[r + 1][c] !== '.') {
+            const isDownStart = (r === 0 || grid[r - 1][c] === '.') && r + 1 < rows && grid[r + 1][c] !== '.';
+            if (isDownStart) {
                 const currentSlotCells = [];
                 let tempR = r;
 
@@ -230,13 +232,3 @@ function formatGrid(grid) {
     return grid.map((row) => row.join('')).join('\n');
 }
 
-module.exports = {
-    crosswordSolver,
-    parseGrid,
-    findSlots,
-    isValidPlacement,
-    placeWord,
-    removeWord,
-    solve,
-    formatGrid
-};
