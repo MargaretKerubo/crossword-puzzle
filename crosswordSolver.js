@@ -42,9 +42,9 @@ function crosswordSolver(puzzle, words) {
 }
 
 function parseGrid(puzzle) {
-    if (puzzle.length === 0) return null;
+    if (!puzzle || puzzle.trim().length === 0) return null;
 
-    const rows = puzzle.split('\n');
+    const rows = puzzle.split('\n').filter(row => row.length > 0);
 
     if (rows.length === 0 || rows[0].length === 0) {
         return null;
