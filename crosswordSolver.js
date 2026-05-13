@@ -130,6 +130,27 @@ function findSlots(grid) {
     return slots;
 }
 
+function isValidPlacement(grid, slot, word) {
+    if (word.length !== slot.length) {
+        return false;
+    }
+
+    for (let i = 0; i < word.length; i++) {
+        const { row, col } = slot.cells[i]
+        const currentCell = grid[row][col]
+
+        if (currentCell >= '0' && currentCell <= '9') {
+            continue;
+        }
+
+        if (currentCell != word[i]) {
+            return false;
+        }
+    }
+
+    return true
+}
+
 function removeWord(grid, slot, word, originalGrid, slots) {
     for (let i = 0; i < slot.cells.length; i++) {
         const { row, col } = slot.cells[i];
