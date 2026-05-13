@@ -76,6 +76,32 @@ function findSlots(grid) {
                     slotsFoundAtCell++;
                 }
             }
+
+            // Check down (Vertical)
+            if (r + 1 < rows && grid[r + 1][c] !== '.') {
+                const currentSlotCells = [];
+                let tempR = r;
+                
+                // Check for boundary or a dot
+                while (tempR < rows && grid[tempR][c] !== '.') {
+                    currentSlotCells.push({ row: tempR, col: c });
+                    tempR++;
+                }
+
+                if (currentSlotCells.length >= 2) {
+                    slots.push({
+                        direction: 'down',
+                        length: currentSlotCells.length,
+                        cells: currentSlotCells
+                    });
+                    slotsFoundAtCell++;
+                }
+            }
+
+            // Check if digit matches initial valid slots
+            if (slotsFoundAtCell !== expectedSlots) {
+                return null;
+            }
         }
     }
 
